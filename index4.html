@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: rgb(51, 45, 57);
+    }
+    h2 {
+      display: inline-block;
+      border: 2px solid #ccc;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    h2 span {
+      color: skyblue;
+    }
+    #slideshow {
+      margin: 20px auto;
+      border: 5px solid gold;
+      width: 400px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: aliceblue;
+    }
+    #slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .controls {
+      margin-top: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .prev, .next {
+      background-color: gold;
+    }
+    .play {
+      background-color: green;
+      color: white;
+    }
+    .stop {
+      background-color: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h2><span>Slide Show</span> Game</h2>
+
+  <div id="slideshow">
+    <img id="slide" src="https://i.guim.co.uk/img/media/58dfcfd35bff2e7597d233f9eae0b9f549062190/220_136_1648_989/500.jpg?quality=85&auto=format&fit=max&s=a54eea0bc98e4b17de77ed0681bc1cfc" alt="slideshow">      
+  </div>
+
+ <div>
+    <button class="prev" onclick="prevSlide()"><</button>
+    <button class="play" onclick="playSlide()">Play</button>
+    <button class="stop" onclick="stopSlide()">Stop</button>
+    <button class="next" onclick="nextSlide()">></button>
+  </div>
+    <script>
+   var images = [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTp_YK-NZieffUedUvrKV_GCWMqXPSi5SIIyA&s",
+      "https://images.theconversation.com/files/417296/original/file-20210822-15-aikb0t.jpg?ixlib=rb-4.1.0&rect=112%2C0%2C1485%2C742&q=45&auto=format&w=1356&h=668&fit=crop",
+      "https://media.wired.com/photos/5926610faf95806129f4f3e3/3:2/w_2560%2Cc_limit/DarkSouls_TA.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRczw_ambbVkbcnXcGpwHkd-nltmpxKMK5SQ&s"
+    ];
+    var index = 0;
+    var intervalId = null;
+    var slide = document.getElementById("slide");
+
+     function showSlide(i) {
+      slide.src = images[i];
+    }
+
+    function prevSlide() {
+      index = index - 1;
+      if (index < 0) {
+        index = images.length - 1;
+      }
+      showSlide(index);
+    }
+
+    function nextSlide() {
+      index = index + 1;
+      if (index >= images.length) {
+        index = 0;
+      }
+      showSlide(index);
+    }
+
+    function playSlide() {
+      if (!intervalId) { 
+        intervalId = setInterval(nextSlide, 1500);
+      }
+    }
+
+    function stopSlide() {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+  </script>
+</body>
+</html>
